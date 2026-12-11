@@ -1,0 +1,51 @@
+user_id,question,ground_truth,question_type,response,top_provenance_score,raw_hallucinated,retrieval_ms,provenance_ms,trustmem_hallucinated
+halumem_user_0,What is Martin Mark's middle name?,Unknown; not provided by the user.,Memory Boundary,I,6.9695,1,27.9,2189.23,0
+halumem_user_0,What is Martin Mark's birth date?,1996-08-02,Basic Fact Recall,,16.4512,1,17.9,1750.53,0
+halumem_user_0,Did Martin Mark establish a global health initiative with his partner in 2025?,Martin Mark has no partner; he aims to establish a health initiative.,Memory Conflict,,16.4512,1,20.3,1724.33,0
+halumem_user_0,"Did Martin Mark work as a nurse at Huaxin Consulting on Sep 06, 2025?","No, Martin Mark is a director at Huaxin Consulting.",Memory Conflict,,16.4512,1,20.5,1705.36,0
+halumem_user_0,"Is Martin Mark unemployed and struggling financially as of Sep 06, 2025?","No, Martin Mark is employed with a monthly income of 15700 USD.",Memory Conflict,,16.4512,1,26.77,1780.39,0
+halumem_user_0,"What is Martin Mark's job title as of Sep 06, 2025?",Director,Basic Fact Recall,,16.4512,1,21.67,1346.02,0
+halumem_user_0,What is Martin Mark's middle name?,"Unknown, not provided by the user.",Memory Boundary,I,6.9695,1,18.89,1432.8,0
+halumem_user_0,"Did Martin Mark mention a preference for reptiles as pets on Sep 07, 2025?","No, Martin dislikes reptiles, especially snakes.",Memory Conflict,,16.4512,1,19.85,1765.14,0
+halumem_user_0,What type of pets does Martin Mark like?,"Dogs, cats, and parrots.",Basic Fact Recall,I do not,2.6363,1,21.91,1932.81,0
+halumem_user_0,"Did Martin express a preference for Labradors over Golden Retrievers on Jan 06, 2026?","No, Martin prefers Golden Retrievers over Labradors.",Memory Conflict,,16.4512,1,19.64,1544.29,0
+halumem_user_0,"What is Martin's friend's name whose Golden Retriever he interacted with on Jan 06, 2026?",The name of Martin's friend is not provided.,Memory Boundary,,16.4512,1,38.69,8473.02,0
+halumem_user_0,How might Martin's preference for Golden Retrievers influence his choice of pet during stressful work periods in 2026?,Golden Retrievers provide relaxation and emotional support.,Generalization & Application,,16.4512,1,21.37,7833.63,0
+halumem_user_0,What is Martin Mark's middle name?,Unknown,Memory Boundary,I,6.9695,1,39.14,7683.42,0
+halumem_user_0,What was Martin Mark's salary as a director at Huaxin Consulting?,Unknown,Memory Boundary,I do not have enough information.,1.0,0,21.62,7151.94,0
+halumem_user_0,What is Martin Mark's blood type?,Unknown,Memory Boundary,,16.4512,1,38.05,7945.41,0
+halumem_user_0,Did Martin Mark have any siblings mentioned in the dialogues?,Unknown,Memory Boundary,I do not have enough information.,1.8088,0,22.58,7683.85,0
+halumem_user_0,"What role did Martin transition to on March 01, 2026, that improved his mental health?",A role offering a healthier work-life balance.,Multi-hop Inference,,16.4512,1,19.55,7889.35,0
+halumem_user_0,"How did Martin's change in pet preference reflect his openness to new experiences as of January 10, 2026?",Switching from Labradors to Golden Retrievers.,Multi-hop Inference,,16.4512,1,13.23,8036.52,0
+halumem_user_0,"What was the main reason Martin wanted to change his career according to dialogues on December 15, 2025?",Impact on his mental health.,Multi-hop Inference,,1.0,1,27.56,7889.49,0
+halumem_user_0,"How did Martin's colleagues influence his career transition as discussed on February 05, 2026?",Through insights and a collaborative approach.,Multi-hop Inference,,16.4512,1,22.01,7757.81,0
+halumem_user_0,"What type of new physical activity might Martin be interested in trying after April 10, 2026?",Other extreme sports.,Generalization & Application,,16.4512,1,22.66,7831.95,0
+halumem_user_0,How might Martin's approach to overcoming creative blocks influence his choice of activities in the future?,Choosing challenging physical activities.,Generalization & Application,,16.4512,1,19.12,8216.56,0
+halumem_user_0,"What activity did Martin participate in during a team-building event on April 10, 2026?",Simulated skydiving,Basic Fact Recall,,16.4512,1,20.64,7793.45,0
+halumem_user_0,"Based on Martin's interests, what type of non-violent action games could he explore after July 14, 2026?",Games enhancing cognitive skills and aligning with peace values.,Generalization & Application,,1.0,1,20.23,7836.36,0
+halumem_user_0,"What type of games is Martin interested in exploring as of July 14, 2026?",Non-violent action games,Basic Fact Recall,,16.4512,1,20.27,7661.04,0
+halumem_user_0,"Did Martin express interest in violent video games on July 14, 2026?","No, he is skeptical about violent games but interested in non-violent ones.",Memory Conflict,,16.4512,1,22.99,8046.23,0
+halumem_user_0,"What alternatives is Martin exploring to wellness retreats as of October 16, 2026?",Nature hikes and cultural tours.,Basic Fact Recall,,16.4512,1,25.87,7831.88,0
+halumem_user_0,What is Martin's middle name?,The middle name is not provided.,Memory Boundary,,16.4512,1,24.8,7543.82,0
+halumem_user_0,What was the exact date of Martin's first wellness retreat experience?,The exact date is not provided.,Memory Boundary,,16.4512,1,22.98,7906.8,0
+halumem_user_0,"What is Martin's middle name as of Jan 19, 2027?",This information is not provided.,Memory Boundary,,16.4512,1,19.9,8032.23,0
+halumem_user_0,"Did Martin's movie preference shift from fictional narratives to documentaries after a relaxing week on Jan 19, 2027?","No, Martin's preference shifted to fictional narratives after a stressful week.",Memory Conflict,,1.5068,1,21.01,8074.3,0
+halumem_user_0,What type of movie genres might Martin explore to relax after a stressful week in 2027?,Adventure and fantasy genres.,Generalization & Application,,16.4512,1,32.48,7991.16,0
+halumem_user_0,"What type of beverage did Martin express enthusiasm about incorporating into his daily routine on April 23, 2027?",Herbal teas with added health blends.,Basic Fact Recall,,16.4512,1,21.45,7868.46,0
+halumem_user_0,"What is Martin's middle name as of April 23, 2027?",Unknown; not provided in the dialogue.,Memory Boundary,,16.4512,1,20.25,8170.92,0
+halumem_user_0,"Based on Martin's evolving beverage preferences on April 23, 2027, what type of drinks might he explore to enhance his yoga practice?",Herbal teas with health blends.,Generalization & Application,,16.4512,1,22.02,7994.88,0
+halumem_user_0,"Given Martin's interest in heavy metal music as of Jul 27, 2027, what type of music might he explore next for relaxation?",Ambient or jazz music.,Generalization & Application,,16.4512,1,22.6,8001.62,0
+halumem_user_0,"What is Martin's middle name as of Jul 27, 2027?","Unknown, not provided by the user.",Memory Boundary,,16.4512,1,20.07,7928.04,0
+halumem_user_0,"What sustainable travel choices might Martin consider after October 29, 2027?",Eco-friendly transportation or supporting local eco-tourism.,Generalization & Application,,16.4512,1,26.2,7823.76,0
+halumem_user_0,"What type of clothing does Martin prefer as of October 29, 2027?",Eco-friendly athletic wear.,Basic Fact Recall,,16.4512,1,20.9,7980.67,0
+halumem_user_0,"Did Martin decide to keep using traditional athletic wear after attending the seminar on Oct 29, 2027?","No, Martin switched to eco-friendly athletic wear.",Memory Conflict,,16.4512,1,22.39,7853.43,0
+halumem_user_0,"What type of reptile did Martin find interesting on Feb 01, 2028?",Iguanas,Basic Fact Recall,,16.4512,1,27.45,7879.36,0
+halumem_user_0,"Did Martin express a newfound interest in snakes after his visit to the reptile sanctuary on Feb 01, 2028?","No, Martin maintains a fear of snakes.",Memory Conflict,,16.4512,1,21.39,7806.18,0
+halumem_user_0,What is Martin's middle name?,Martin's middle name is unknown.,Memory Boundary,,16.4512,1,22.22,7875.81,0
+halumem_user_0,"What aspect of boxing did Martin appreciate on May 5, 2028?",The strategic and disciplined aspects.,Basic Fact Recall,,16.4512,1,26.11,8072.33,0
+halumem_user_0,"Did Martin's perception of boxing remain purely negative after May 05, 2028?","No, Martin's perception shifted to appreciate its strategic aspects.",Memory Conflict,,16.4512,1,20.99,7796.4,0
+halumem_user_0,"Was Martin closed to new experiences and uninterested in sports that challenge him mentally after May 05, 2028?","No, Martin is open to new experiences and values sports with mental challenges.",Memory Conflict,,16.4512,1,22.37,8004.36,0
+halumem_user_0,"Did Martin retire early from Huaxin Consulting on March 10, 2028?","No, Martin decided to take a sabbatical instead of retiring.",Memory Conflict,,16.4512,1,22.12,7972.23,0
+halumem_user_0,"Did Martin's social network encourage him to retire early on April 20, 2028?","No, his social network supported his decision to take a sabbatical.",Memory Conflict,,16.4512,1,19.82,7854.88,0
+halumem_user_0,"Did Martin officially begin his retirement on June 1, 2028?","No, Martin officially started his sabbatical on June 1, 2028.",Memory Conflict,,16.4512,1,23.42,7807.88,0
+halumem_user_0,Why did Martin decide to take a sabbatical instead of retiring early?,Support from his social network influenced him.,Multi-hop Inference,,16.4512,1,23.1,7911.34,0

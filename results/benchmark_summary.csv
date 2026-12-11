@@ -1,0 +1,8 @@
+metric,value,notes
+LoCoMo Retrieval Recall@3,0.2,n=40 QA pairs
+HaluMem Raw Mem0 Hallucination Rate,0.96,n=50 samples
+HaluMem TrustMem Hallucination Rate,0.0,threshold P(m)<16.4512
+Pearson r (Provenance vs Hallucination),0.501,p-value=2.1075e-04
+Spearman rho (Provenance vs Hallucination),0.4752,p-value=4.8760e-04
+Mean Retrieval Latency (ms),23.14,P95=35.55 ms
+Mean Provenance Ablation Latency (ms),6657.67,P95=8127.44 ms

@@ -1,0 +1,5 @@
+﻿venv/
+.env
+data/
+results/
+chroma_db/
