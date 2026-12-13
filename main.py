@@ -9,9 +9,14 @@ Sample facts follow the two source schemas:
 
 from __future__ import annotations
 
-from retriever import MemoryRetriever
-from provenance import ProvenanceScorer
+from llm_utils import ResponseCache, make_client
 from logger import AuditLogger
+from provenance_v2 import ProvenanceScorerV2
+from retriever import MemoryRetriever
+
+# Dedicated id: retriever.clear() below deletes every memory stored under this id, so it must
+# not be the default "trustmem" id used by the TrustMem facade.
+SANITY_USER_ID = "sanity_check"
 
 # Short facts shaped like LoCoMo observations and HaluMem memory_content.
 SAMPLE_FACTS = [
@@ -73,8 +78,8 @@ def _print_ranked(query: str, response: str, chunks: list[str], weights: list[fl
 
 
 def main() -> None:
-    retriever = MemoryRetriever()
-    scorer = ProvenanceScorer()
+    retriever = MemoryRetriever(user_id=SANITY_USER_ID)
+    scorer = ProvenanceScorerV2(client=make_client(), cache=ResponseCache())
     audit = AuditLogger()
 
     retriever.clear()

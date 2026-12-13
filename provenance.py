@@ -20,6 +20,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 
+from llm_utils import make_client
+
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 
@@ -78,11 +80,8 @@ class ProvenanceScorer:
     """Full-context answer R, then one ablation response per retrieved memory."""
 
     def __init__(self, client: OpenAI | None = None, embedder: SentenceTransformer | None = None):
-        self.model = _require_env("GROQ_MODEL")
-        self.client = client or OpenAI(
-            api_key=_require_env("GROQ_API_KEY"),
-            base_url=GROQ_BASE_URL,
-        )
+        self.model = os.getenv("LLM_MODEL") or _require_env("GROQ_MODEL")
+        self.client = client or make_client()
         self.embedder = embedder or SentenceTransformer("all-MiniLM-L6-v2")
 
     def _complete(self, prompt: str) -> str:

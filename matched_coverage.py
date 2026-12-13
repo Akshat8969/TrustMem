@@ -48,6 +48,8 @@ def main() -> None:
     if args.split == "test":
         rows = [r for r in rows if r["split"] == "test"]
     n = len(rows)
+    if n == 0:
+        raise SystemExit(f"No rows to analyse in {args.csv} (split={args.split}).")
     answerable = [r["answerable"] == "True" for r in rows]
     raw = [r["raw_outcome"] for r in rows]
     imp = [r["imp_outcome"] for r in rows]

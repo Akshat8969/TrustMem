@@ -29,17 +29,31 @@ def _require_env(name: str) -> str:
     return value
 
 
-def build_config() -> dict[str, Any]:
-    """mem0 config: Groq LLM, Hugging Face MiniLM, local Chroma."""
-    return {
-        "llm": {
-            "provider": "groq",
+def _llm_config() -> dict[str, Any]:
+    """mem0's own LLM. Unused for infer=False adds, but mem0 still builds it on start-up."""
+    if os.getenv("LLM_PROVIDER", "groq").strip().lower() == "ollama":
+        return {
+            "provider": "ollama",
             "config": {
-                "model": _require_env("GROQ_MODEL"),
-                "api_key": _require_env("GROQ_API_KEY"),
+                "model": _require_env("LLM_MODEL"),
                 "temperature": 0,
+                "ollama_base_url": os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
             },
+        }
+    return {
+        "provider": "groq",
+        "config": {
+            "model": _require_env("GROQ_MODEL"),
+            "api_key": _require_env("GROQ_API_KEY"),
+            "temperature": 0,
         },
+    }
+
+
+def build_config() -> dict[str, Any]:
+    """mem0 config: Groq or Ollama LLM (LLM_PROVIDER), Hugging Face MiniLM, local Chroma."""
+    return {
+        "llm": _llm_config(),
         "embedder": {
             "provider": "huggingface",
             "config": {

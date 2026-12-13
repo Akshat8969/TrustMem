@@ -80,9 +80,9 @@ class ImprovedPipeline:
                  rescue_ctx: int = 10, rescue_tau: float = 0.0):
         self.client = client
         self.reranker = reranker
-        self.model = model or os.getenv("GROQ_MODEL")
+        self.model = model or os.getenv("LLM_MODEL") or os.getenv("GROQ_MODEL")
         if not self.model:
-            raise RuntimeError("Missing GROQ_MODEL. Set it in .env.")
+            raise RuntimeError("Missing LLM_MODEL (or GROQ_MODEL). Set it in .env.")
         self.cache = cache
         self.pool = max(pool, ctx)
         self.ctx = ctx

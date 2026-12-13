@@ -48,7 +48,7 @@ class TrustMem:
         )
         value = getattr(res, self.signal)
         if res.abstained:
-            answer, abstained, reason = res.response, True, "model found no answer in memory"
+            answer, abstained, reason = ABSTAIN_TEXT, True, "model found no answer in memory"
         elif self.tau is not None and value < self.tau:
             answer, abstained = ABSTAIN_TEXT, True
             reason = f"{self.signal}={value:.3f} below trust threshold {self.tau:.3f}"

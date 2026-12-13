@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import threading
 import time
@@ -38,7 +39,27 @@ def _bump(name: str, amount: int = 1) -> None:
         STATS[name] += amount
 
 
+DEFAULT_OLLAMA_URL = "http://localhost:11434"
+
+
+def llm_provider() -> str:
+    """'groq' (default) or 'ollama', chosen with LLM_PROVIDER in .env."""
+    return os.getenv("LLM_PROVIDER", "groq").strip().lower()
+
+
+def ollama_url() -> str:
+    return os.getenv("OLLAMA_BASE_URL", DEFAULT_OLLAMA_URL).rstrip("/")
+
+
+def llm_model() -> str | None:
+    """Model name: LLM_MODEL if set, otherwise the older GROQ_MODEL."""
+    return os.getenv("LLM_MODEL") or os.getenv("GROQ_MODEL")
+
+
 def make_client() -> OpenAI:
+    if llm_provider() == "ollama":
+        # Ollama exposes an OpenAI-compatible API under /v1; the key is ignored but must be non-empty.
+        return OpenAI(api_key="ollama", base_url=f"{ollama_url()}/v1")
     key = os.getenv("GROQ_API_KEY")
     if not key:
         raise RuntimeError(f"Missing GROQ_API_KEY. Set it in {ROOT / '.env'}.")
@@ -71,8 +92,24 @@ class ResponseCache:
             self._conn.commit()
 
 
+_RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504}
+_RETRYABLE_PATTERN = re.compile(
+    r"\b429\b|rate[ _-]?limit|too many requests|overloaded|time[ -]?out|timed out|"
+    r"temporarily unavailable|connection error|\b50[0234]\b"
+)
+
+
 def _is_rate_limit(message: str) -> bool:
-    return any(token in message for token in ("429", "rate", "limit", "overloaded", "timeout"))
+    """True for transient provider errors worth retrying.
+
+    The old check looked for the bare substrings "rate" and "limit", which also match
+    unrelated errors ("generate", "unlimited") and made permanent errors retry for minutes.
+    """
+    return bool(_RETRYABLE_PATTERN.search(message.lower()))
+
+
+def _is_retryable(exc: Exception) -> bool:
+    return getattr(exc, "status_code", None) in _RETRYABLE_STATUS or _is_rate_limit(str(exc))
 
 
 def chat(
@@ -135,7 +172,7 @@ def chat(
             if extra_body and "reasoning" in message:
                 extra_body = None  # provider rejected the parameter
                 continue
-            if _is_rate_limit(message) and attempt < max_retries - 1:
+            if _is_retryable(exc) and attempt < max_retries - 1:
                 _bump("retries")
                 time.sleep(delay)
                 delay = min(delay * 1.6, 30.0)
